@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apurva × SourceIQ – ML Engineering Intern</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .page {
+      min-height: 100vh;
+      padding: 24px 18px 40px;
+      display: flex;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top left, rgba(59,130,246,0.35), transparent 55%),
+        radial-gradient(circle at bottom right, rgba(8,47,73,0.7), #020617 70%);
+    }
+    .shell { width: 100%; max-width: 1120px; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 20px;
+      padding: 22px 22px 24px;
+      border-radius: 20px;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(148,163,184,0.7);
+      box-shadow: 0 28px 80px rgba(15,23,42,0.9);
+      margin-bottom: 22px;
+    }
+    @media (max-width: 880px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+    .hero-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #f9fafb;
+    }
+    @media (min-width: 768px) { .hero-title { font-size: 2.1rem; } }
+    .hero-highlight {
+      background: linear-gradient(120deg,#38bdf8,#22c55e,#facc15);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-sub {
+      font-size: 0.96rem;
+      color: #e5e7eb;
+      max-width: 620px;
+    }
+    .hero-meta {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #cbd5f5;
+    }
+    .hero-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(129,140,248,0.9);
+      background: rgba(15,23,42,0.8);
+    }
+
+    .stat-card-wrap {
+      display: grid;
+      gap: 10px;
+      align-content: flex-start;
+    }
+    .stat-card {
+      border-radius: 16px;
+      border: 1px solid rgba(55,65,81,0.9);
+      background:
+        radial-gradient(circle at top right, rgba(56,189,248,0.28), transparent 55%),
+        rgba(15,23,42,0.98);
+      padding: 10px 12px 12px;
+      font-size: 0.83rem;
+    }
+    .stat-label { color: #9ca3af; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.72rem; }
+    .stat-main { font-size: 0.94rem; font-weight: 600; margin-top: 3px; }
+    .stat-sub { font-size: 0.78rem; color: #cbd5f5; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1.1fr);
+      gap: 18px;
+    }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+
+    .section {
+      border-radius: 18px;
+      padding: 16px 18px 18px;
+      background: rgba(15,23,42,0.97);
+      border: 1px solid rgba(75,85,99,0.95);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background:
+        linear-gradient(135deg,rgba(56,189,248,0.16),transparent 55%),
+        linear-gradient(315deg,rgba(22,163,74,0.16),transparent 55%);
+      opacity: 0.7;
+      pointer-events: none;
+    }
+    .section-inner { position: relative; z-index: 1; }
+
+    .section h2 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; color: #e5e7eb; }
+    .section p { font-size: 0.9rem; color: #d1d5db; margin-bottom: 4px; }
+    .section ul { margin-left: 18px; margin-top: 4px; }
+    .section li { font-size: 0.88rem; color: #e5e7eb; margin-bottom: 4px; }
+    .section small { font-size: 0.78rem; color: #9ca3af; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .chip {
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.85);
+      font-size: 0.76rem;
+      background: rgba(15,23,42,0.9);
+    }
+
+    .triple {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .triple-card {
+      border-radius: 14px;
+      border: 1px dashed rgba(75,85,99,0.9);
+      padding: 9px 10px 10px;
+      background: radial-gradient(circle at top,rgba(15,118,110,0.3),rgba(15,23,42,0.98));
+      font-size: 0.84rem;
+    }
+    .triple-card h3 { font-size: 0.88rem; font-weight: 600; margin-bottom: 3px; }
+    .triple-card p { font-size: 0.83rem; }
+
+    .timeline-item { margin-top: 6px; }
+    .timeline-role { font-size: 0.9rem; font-weight: 600; }
+    .timeline-meta { font-size: 0.78rem; color: #9ca3af; margin-bottom: 3px; }
+
+    .aside-section { margin-bottom: 16px; }
+
+    .qa-block {
+      margin-top: 6px;
+      border-radius: 12px;
+      border: 1px dashed rgba(75,85,99,0.9);
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      background: rgba(15,23,42,0.96);
+    }
+    .qa-label { font-size: 0.78rem; color: #9ca3af; text-transform: uppercase; letter-spacing: 0.1em; }
+
+    .cta {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(75,85,99,0.9);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: #9ca3af;
+    }
+    .cta-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: linear-gradient(120deg,#38bdf8,#22c55e);
+      color: #020617;
+      box-shadow: 0 16px 40px rgba(34,197,94,0.55);
+    }
+    .btn-secondary {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.9);
+      cursor: pointer;
+      font-size: 0.82rem;
+      background: rgba(15,23,42,0.9);
+      color: #e5e7eb;
+    }
+
+    footer {
+      margin-top: 14px;
+      text-align: right;
+      font-size: 0.76rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="shell">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Apurva Ravikar Chavan · Machine Learning Engineering Intern</div>
+          <h1 class="hero-title">
+            Building <span class="hero-highlight">production ML for procurement intelligence</span> at SourceIQ
+          </h1>
+          <p class="hero-sub">
+            I&apos;m excited about SourceIQ because it applies modern ML and MLOps to a real, high‑leverage domain:
+            supplier discovery, spend prediction, and risk scoring at enterprise scale. I want to help turn
+            fragmented procurement data into reliable, intelligent systems that drive millions of dollars in better
+            decisions.
+          </p>
+          <div class="hero-meta">
+            <span class="hero-pill">ML Engineering Intern (AI/ML + Python + Databricks)</span>
+            <span class="hero-pill">Embeddings · Vector search · Time series</span>
+            <span class="hero-pill">Product‑minded & ownership‑driven</span>
+          </div>
+        </div>
+        <div class="stat-card-wrap">
+          <div class="stat-card">
+            <div class="stat-label">Why SourceIQ</div>
+            <div class="stat-main">AI infrastructure for a $50B+ problem</div>
+            <div class="stat-sub">I&apos;m drawn to building the intelligence layer that sits across tools and workflows, not just another isolated model.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">How I contribute</div>
+            <div class="stat-main">End‑to‑end ML: notebook → production</div>
+            <div class="stat-sub">From feature engineering and experimentation to deployment, monitoring, and iteration with real user feedback.</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Mindset</div>
+            <div class="stat-main">Impact & learning > pure research</div>
+            <div class="stat-sub">I care about models that move business metrics while keeping the codebase clean, testable, and reproducible.</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div>
+          <section class="section">
+            <div class="section-inner">
+              <h2>What interests me about working at SourceIQ</h2>
+              <p>
+                SourceIQ sits exactly where I like to work: at the intersection of <strong>applied ML, MLOps, and
+                business‑critical workflows</strong>. Instead of building one‑off demos, this internship focuses on
+                models that sit in the loop of real procurement decisions—supplier matching, spend prediction, and
+                risk scoring.
+              </p>
+              <ul>
+                <li>
+                  I&apos;m excited by the challenge of <strong>embedding and vector search systems</strong> for RFP
+                  matching and semantic supplier discovery.
+                </li>
+                <li>
+                  The focus on <strong>time series and spend prediction</strong> maps directly to my prior work in
+                  forecasting regional energy demand.
+                </li>
+                <li>
+                  I like that SourceIQ treats MLOps as a first‑class concern: Databricks, MLflow, model serving, and
+                  monitoring are built into the role, not an afterthought.
+                </li>
+              </ul>
+              <div class="chips">
+                <span class="chip">ML with real business stakes</span>
+                <span class="chip">Infrastructure & intelligence layer</span>
+                <span class="chip">Semantic search & recommendations</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-inner">
+              <h2>How I can help SourceIQ</h2>
+              <ul>
+                <li>
+                  <strong>Design and train ML models that map to business goals.</strong><br />
+                  I&apos;ve built models for forecasting, classification, and semantic matching. At SourceIQ, I&apos;d focus
+                  on RFP matching, spend prediction, and supplier risk scoring, using embeddings, gradient boosting,
+                  and time‑series models as appropriate.
+                </li>
+                <li>
+                  <strong>Build clean, reusable feature pipelines.</strong><br />
+                  I enjoy feature engineering and understand the value of consistent, documented feature definitions.
+                  I&apos;d lean into Databricks + Feature Store patterns to turn procurement events, ERP signals, and
+                  external data into robust features.
+                </li>
+                <li>
+                  <strong>Own experiments and model evaluation.</strong><br />
+                  I&apos;m comfortable designing experiments, tracking them systematically (e.g., via MLflow‑style tools),
+                  and comparing architectures based on both ML metrics and downstream business impact.
+                </li>
+                <li>
+                  <strong>Think like a product engineer.</strong><br />
+                  I care about latency, reliability, and cost as much as accuracy. I&apos;m used to iterating with
+                  feedback from non‑ML teammates and adjusting models to better fit user workflows.
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="section">
+            <div class="section-inner">
+              <h2>SourceIQ models I&apos;m most excited about</h2>
+              <div class="triple">
+                <div class="triple-card">
+                  <h3>RFP Matching</h3>
+                  <p>
+                    I love the idea of using embeddings + vector search to map messy, unstructured RFPs to the right
+                    suppliers. It&apos;s a perfect use‑case for semantic similarity, negative sampling, and ranking.
+                  </p>
+                </div>
+                <div class="triple-card">
+                  <h3>Spend Prediction</h3>
+                  <p>
+                    My time‑series work (ARIMA, LSTM for energy loads) translates well to forecasting spend patterns,
+                    detecting seasonality, and spotting anomalies that indicate risk or opportunity.
+                  </p>
+                </div>
+                <div class="triple-card">
+                  <h3>Risk Scoring</h3>
+                  <p>
+                    Combining structured financial/operational data with text signals (news, ESG, reviews) is a
+                    challenging and exciting modeling problem that I&apos;d love to work on.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside>
+          <section class="section aside-section">
+            <div class="section-inner">
+              <h2>Favorite ML project & why</h2>
+              <div class="qa-block">
+                <div class="qa-label">Energy Load Forecasting</div>
+                <p>
+                  I built a pipeline to forecast regional utility loads using ARIMA and LSTM models, starting from raw
+                  time‑stamped data. I handled cleaning, feature engineering (calendar/weather features), model
+                  selection, and evaluation. I&apos;m proud of this project because it combined strong statistical
+                  foundations with practical trade‑offs (complexity vs. interpretability) and resulted in deployable
+                  models that could plug into real‑world operations.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section aside-section">
+            <div class="section-inner">
+              <h2>Relevant experience</h2>
+              <div class="timeline-item">
+                <div class="timeline-role">AI / Data Scientist Intern · Ideatrix / Mental Model Algorithms</div>
+                <div class="timeline-meta">Multi‑agent systems · LLMs · telemetry‑driven analytics</div>
+                <p>
+                  Worked on multi‑agent reasoning systems powered by LLMs, where telemetry and interaction data are
+                  used to update beliefs and strategies. This sharpened my understanding of embeddings, vector search,
+                  and model evaluation under real user behavior.
+                </p>
+              </div>
+              <div class="timeline-item">
+                <div class="timeline-role">AI Resume Enhancer · Personal Project</div>
+                <div class="timeline-meta">NLP · embeddings · recommendation</div>
+                <p>
+                  Built a system that parses resumes and job descriptions, computes embeddings, and produces match
+                  scores and recommendations. This experience maps well to RFP matching and semantic supplier search.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section aside-section">
+            <div class="section-inner">
+              <h2>Stack & skills alignment</h2>
+              <p>Mapped to SourceIQ&apos;s requirements:</p>
+              <ul>
+                <li>Python (NumPy, pandas, scikit‑learn), Git/GitHub</li>
+                <li>ML fundamentals: regression, classification, evaluation metrics</li>
+                <li>Experience with PyTorch and TensorFlow in academic and project work</li>
+                <li>SQL and data querying for analytics</li>
+                <li>Hands‑on ML projects beyond coursework</li>
+              </ul>
+              <div class="chips">
+                <span class="chip">Eager to dive into Databricks & MLflow</span>
+                <span class="chip">Curious about vector DBs (Pinecone, etc.)</span>
+                <span class="chip">Motivated to learn production MLOps</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="section aside-section">
+            <div class="section-inner">
+              <h2>Why ML at SourceIQ?</h2>
+              <div class="qa-block">
+                <p>
+                  Because it&apos;s applied ML with a clear feedback loop: every improvement in matching, prediction, or
+                  risk scoring has a measurable impact on procurement efficiency and opportunity creation for
+                  suppliers. It&apos;s the ideal environment to grow as an ML engineer while learning world‑class MLOps
+                  practices.
+                </p>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+      <div class="cta">
+        <div>
+          I&apos;d be excited to learn your stack (Databricks, MLflow, OpenAI, vector DBs) in depth and help ship models
+          that become a core part of the SourceIQ intelligence layer—from RFP matching to spend prediction and risk
+          scoring.
+        </div>
+        <div class="cta-buttons">
+          <button class="btn-primary">Let&apos;s talk</button>
+          <button class="btn-secondary">View full resume</button>
+        </div>
+      </div>
+
+      <footer>
+        Tailored pitch page for SourceIQ · Machine Learning Engineering Intern · Apurva Ravikar Chavan
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
